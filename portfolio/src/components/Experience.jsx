@@ -1,11 +1,12 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
+import { ClickableImage } from './ImageLightbox'
 
 const jobs = [
   {
     company: 'Martech Boiler JSC',
     role: 'Fullstack / Backend Developer',
-    period: 'Dec 2025 \u2014 Present',
+    period: 'Dec 2025 — Present',
     image: '/anh5.jpg',
     bullets: [
       'Developed and maintained microservices-based ERP, Helpdesk, and Workflow systems supporting core business operations.',
@@ -18,7 +19,7 @@ const jobs = [
   {
     company: 'Ricons Construction Investment JSC',
     role: 'AI Agent & Backend Developer Intern',
-    period: 'Jun 2025 \u2014 Sep 2025',
+    period: 'Jun 2025 — Sep 2025',
     image: '/anh4.jpg',
     bullets: [
       'Engineered a Multi-Agent ecosystem using LangGraph and Google ADK to automate project tracking tasks in construction management.',
@@ -64,9 +65,12 @@ export default function Experience() {
                   <div className="absolute left-3 top-1.5 w-[9px] h-[9px] rounded-full hidden sm:block" style={{ border: '2px solid var(--gold)', backgroundColor: 'var(--parchment)' }} />
 
                   {job.image && (
-                    <div className="mb-5 rounded-xl overflow-hidden h-48 sm:h-56" style={{ border: '1px solid var(--divider)' }}>
-                      <img src={job.image} alt={job.company} className="w-full h-full object-cover" />
-                    </div>
+                    <ClickableImage
+                      src={job.image}
+                      alt={job.company}
+                      className="w-full h-full object-cover"
+                      containerClass="mb-5 rounded-xl overflow-hidden h-48 sm:h-56"
+                    />
                   )}
 
                   <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">

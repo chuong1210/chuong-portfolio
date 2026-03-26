@@ -84,7 +84,7 @@ export default function Hero() {
           <div className="flex gap-3">
             {[
               { icon: GitFork, href: 'https://github.com/chuong1210', label: 'GitHub' },
-              { icon: Link2, href: '#', label: 'LinkedIn' },
+              { icon: Link2, href: 'https://www.linkedin.com/in/vo-ngoc-nguyen-chuong-6baa80283/', label: 'LinkedIn' },
               { icon: Mail, href: 'mailto:chuongbd1012@gmail.com', label: 'Email' },
             ].map(({ icon: Icon, href, label }) => (
               <a

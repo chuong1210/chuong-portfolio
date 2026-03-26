@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-body: "DM Sans", "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", "Georgia", serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  :root {
+    --parchment: #FDFBF7;
+    --parchment-deep: #F5F0E8;
+    --surface: #ffffff;
+    --ink: #1a1612;
+    --ink-light: #3d3529;
+    --ink-muted: #6b5f52;
+    --ink-faint: #9c8e7c;
+    --gold: #b8860b;
+    --gold-light: #d4a843;
+    --gold-muted: rgba(184, 134, 11, 0.12);
+    --burgundy: #722f37;
+    --warm-border: rgba(184, 134, 11, 0.15);
+    --card-bg: #ffffff;
+    --card-border: rgba(184, 134, 11, 0.1);
+    --card-shadow: 0 4px 24px -8px rgba(26, 22, 18, 0.06), 0 1px 3px rgba(26, 22, 18, 0.04);
+    --card-shadow-hover: 0 12px 40px -12px rgba(26, 22, 18, 0.1), 0 2px 8px rgba(184, 134, 11, 0.06);
+    --divider: rgba(26, 22, 18, 0.05);
+    --nav-bg: rgba(253, 251, 247, 0.9);
+    --tag-bg: #F5F0E8;
+  }
+
+  .dark {
+    --parchment: #111010;
+    --parchment-deep: #1a1816;
+    --surface: #232120;
+    --ink: #f0ebe3;
+    --ink-light: #d6cfc3;
+    --ink-muted: #a89d8e;
+    --ink-faint: #746a5c;
+    --gold: #e2b644;
+    --gold-light: #f0cc66;
+    --gold-muted: rgba(226, 182, 68, 0.14);
+    --burgundy: #e07a84;
+    --warm-border: rgba(226, 182, 68, 0.2);
+    --card-bg: #1e1c1a;
+    --card-border: rgba(226, 182, 68, 0.1);
+    --card-shadow: 0 4px 24px -8px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.25);
+    --card-shadow-hover: 0 12px 40px -12px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(226, 182, 68, 0.1);
+    --divider: rgba(255, 255, 255, 0.1);
+    --nav-bg: rgba(17, 16, 16, 0.92);
+    --tag-bg: #282523;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #c4b69c transparent;
+  }
+  .dark * {
+    scrollbar-color: #3d3529 transparent;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-body);
+    background: var(--parchment);
+    color: var(--ink-light);
+    overflow-x: hidden;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.5s cubic-bezier(0.32, 0.72, 0, 1), color 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  ::selection {
+    background: rgba(184, 134, 11, 0.2);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  .card-renaissance {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .card-renaissance:hover {
+    box-shadow: var(--card-shadow-hover);
+    border-color: var(--warm-border);
+    transform: translateY(-2px);
+  }
+  .section-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto;
+  }
+}
+
+/* Subtle paper texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
